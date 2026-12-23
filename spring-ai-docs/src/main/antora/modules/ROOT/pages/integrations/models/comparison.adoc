@@ -44,6 +44,9 @@ The table compares the chat model integrations of Spring AI:
 | xref:integrations/models/anthropic/index.adoc#_anthropic_compatible_endpoints[MiniMax], through the Anthropic module
 | text, image | Yes | Yes | Yes | Yes | Depends on the service | No | Yes
 
+| xref:integrations/models/openai-compatible/gmi-cloud.adoc[GMI Cloud], through the OpenAI module
+| text, image, depending on the model | Yes | Yes | Yes | Yes | Depends on the service | No | Yes
+
 | xref:integrations/models/openai-compatible/groq.adoc[Groq], through the OpenAI module
 | text, image | Yes | Yes | Yes | Yes | Depends on the service | No | Yes
 

@@ -1,0 +1,51 @@
+[[gmi-cloud]]
+= GMI Cloud Chat
+
+https://www.gmicloud.ai/[GMI Cloud] runs open models, such as DeepSeek, Qwen, Kimi and GLM, on its GPU cloud, and offers them, along with some proprietary models, through an OpenAI-compatible API.
+Spring AI uses GMI Cloud through the xref:integrations/models/openai/chat.adoc[OpenAI chat model]: you point the OpenAI module at GMI Cloud's endpoint and choose a GMI Cloud model.
+
+== Configuration
+
+Add the OpenAI starter:
+
+[source,xml]
+----
+<dependency>
+    <groupId>org.springframework.ai</groupId>
+    <artifactId>spring-ai-starter-model-openai</artifactId>
+</dependency>
+----
+
+Create an API key in the https://console.gmicloud.ai/[GMI Cloud console], then set the base URL, the key and a model from the https://www.gmicloud.ai/model-library[GMI Cloud model library]:
+
+[source,properties]
+----
+spring.ai.openai.base-url=https://api.gmi-serving.com/v1
+spring.ai.openai.api-key=${GMI_API_KEY}
+spring.ai.openai.chat.model=deepseek-ai/DeepSeek-V4-Flash
+----
+
+The OpenAI module passes the base URL to the OpenAI SDK as it is, so it must include the `/v1` path.
+
+All other properties and options are those of the OpenAI chat model, see xref:integrations/models/openai/chat.adoc[OpenAI Chat].
+
+== Differences from OpenAI
+
+GMI Cloud supports chat, streaming and tool calling through this API, but which parameters work depends on the model.
+See the https://docs.gmicloud.ai/inference-engine/api-reference/llm-api-reference[GMI Cloud LLM API reference] for the supported parameters.
+
+When a request does not set a maximum number of tokens, GMI Cloud applies its own default limit, so set `spring.ai.openai.chat.max-tokens` if you expect long answers.
+
+By default, GMI Cloud truncates a prompt that exceeds the context window of the model instead of returning an error.
+To get an error instead, set the `context_length_exceeded_behavior` parameter to `error`:
+
+[source,properties]
+----
+spring.ai.openai.chat.extra-body.context_length_exceeded_behavior=error
+----
+
+This and other parameters that `OpenAiChatOptions` does not have, such as `top_k`, are sent with `extraBody`, see xref:integrations/models/openai-compatible/index.adoc[OpenAI-Compatible Endpoints].
+
+== Example
+
+The https://github.com/spring-projects/spring-ai/blob/main/models/spring-ai-openai/src/test/java/org/springframework/ai/openai/chat/proxy/GmiCloudWithOpenAiChatModelIT.java[GmiCloudWithOpenAiChatModelIT] test shows chat, streaming, tool calling and structured output with GMI Cloud.
